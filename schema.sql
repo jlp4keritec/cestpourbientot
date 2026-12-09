@@ -16,6 +16,7 @@ create table public.pages (
   created_at timestamptz not null default now()
 );
 alter table public.pages enable row level security;
+grant select, insert on public.pages to anon, authenticated;
 
 -- Le public ne voit que les pages validées, et peut en proposer de nouvelles (jamais déjà publiées)
 create policy "lecture des pages publiees" on public.pages for select using (publie);
