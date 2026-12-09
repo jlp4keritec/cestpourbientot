@@ -156,3 +156,47 @@ a{color:inherit}
 @media(max-width:860px){.ed{grid-template-columns:minmax(0,1fr)}.prev-wrap{position:static}.prev{max-height:none}}
 @media(max-width:600px){.pp .blk{grid-template-columns:minmax(0,1fr)}.pp .blk:nth-child(even) img{order:0}}
 #pp{min-height:calc(100vh - 98px)}
+/* ---------- modèles d'affiches (propagande, apocalypse, vigilance, humour) ---------- */
+.pp .pmast{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding:16px clamp(16px,5vw,48px);font:800 11px/1.4 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor}
+.pp .ph.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,48px)}
+.pp .ptxt{display:grid;gap:14px;align-content:start}
+.pp .pfig{margin:0}.pp .pfig img{width:100%;display:block}
+.pp.t-propagande,.pp.t-apocalypse,.pp.t-vigilance,.pp.t-humour{font-family:Arial,Helvetica,sans-serif}
+.pp.t-propagande h1,.pp.t-propagande .blk h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.04em}
+.pp.t-apocalypse h1,.pp.t-apocalypse .blk h2{font-family:'Arial Black',Arial,sans-serif;font-weight:900;letter-spacing:-.04em;text-transform:uppercase}
+.pp.t-vigilance h1,.pp.t-vigilance .blk h2,.pp.t-humour h1,.pp.t-humour .blk h2{font-family:Arial,sans-serif;font-weight:800;letter-spacing:-.04em}
+.pp.t-propagande .clk b,.pp.t-apocalypse .clk b,.pp.t-vigilance .clk b,.pp.t-humour .clk b{font-family:Arial,sans-serif;font-weight:800;letter-spacing:-.05em}
+.pp.t-propagande .clk div,.pp.t-apocalypse .clk div,.pp.t-vigilance .clk div,.pp.t-humour .clk div{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.pp.t-propagande .tagp,.pp.t-apocalypse .tagp,.pp.t-vigilance .tagp,.pp.t-humour .tagp{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+/* propagande */
+.pp.t-propagande{--pb:#e8cf9f;--pi:#292822;--pp:#f6e7c9}
+.pp.t-propagande .ph{background:radial-gradient(ellipse at 80% 30%,#f1dfba,transparent 60%),#e8cf9f;border-bottom:8px solid;border-image:repeating-linear-gradient(90deg,#ac3027 0 45px,#292822 45px 90px) 8}
+.pp.t-propagande .clk div{border:3px double #e8cf9f;outline:2px solid #292822;color:#fff1d4}
+.pp.t-propagande .pfig img{border:3px solid #292822;box-shadow:10px 10px 0 #725744}
+/* apocalypse */
+.pp.t-apocalypse{--pb:#0c0e12;--pi:#e7e2df;--pp:#12151a}
+.pp.t-apocalypse .pmast{border-color:#39343a}
+.pp.t-apocalypse .ph.split{grid-template-columns:minmax(0,1fr);min-height:min(620px,90vh);align-content:center;background:linear-gradient(90deg,#0c0e12 25%,#0c0e12cc 45%,#0c0e1200 75%),var(--bgimg) right/cover no-repeat,#0c0e12;border-bottom:3px solid #e34a3b}
+.pp.t-apocalypse .ptxt{max-width:640px}
+.pp.t-apocalypse .clk div{background:#0c0e12d9;color:#f6f2ef;border:1px solid #783a32;border-top:3px solid #e34a3b}
+.pp.t-apocalypse .tagp{background:transparent;border:1px solid var(--a);color:#f6f2ef}
+/* centre d'alerte */
+.pp.t-vigilance{--pb:#0b131b;--pi:#dce8ed;--pp:#101b25}
+.pp.t-vigilance .pmast{font-family:ui-monospace,Menlo,Consolas,monospace;border-color:#314653}
+.pp.t-vigilance .pmast span:last-child{color:#ff7169}
+.pp.t-vigilance .ph{background:linear-gradient(90deg,#20364426 1px,transparent 1px),linear-gradient(#20364426 1px,transparent 1px),#0b131b;background-size:42px 42px;border-bottom:1px solid #314653}
+.pp.t-vigilance .clk div{background:#111e28;color:#e1f3fc;border:1px solid #314653;font-family:ui-monospace,Menlo,Consolas,monospace}
+.pp.t-vigilance .tagp{background:#2c1d22;border:1px solid #874344;color:#ff9890;font-family:ui-monospace,Menlo,Consolas,monospace}
+.pp.t-vigilance .pfig img{border:1px solid #314653;border-radius:4px;background:#0b131b}
+.pp.t-vigilance .blk img{border:1px solid #314653}
+/* humour */
+.pp.t-humour{--pb:#f8f3ff;--pi:#302742;--pp:#fffdf8}
+.pp.t-humour .pmast{border-bottom:2px solid #302742}
+.pp.t-humour .ph{background:radial-gradient(circle at 85% 30%,#e1d8fb,transparent 50%),#f8f3ff;border-bottom:4px solid #302742}
+.pp.t-humour .clk div{background:#fff;color:#302742;border:2px solid #302742;border-radius:14px;box-shadow:4px 4px 0 #302742}
+.pp.t-humour .clk div:first-child{background:#fff0b0}.pp.t-humour .clk div:last-child{background:#ffd7cc}
+.pp.t-humour .clk div:last-child b{color:#ac443c}
+.pp.t-humour .tagp{background:#ffbcaa;color:#302742;border:2px solid #302742;border-radius:99px}
+.pp.t-humour .pfig img{border:2px solid #302742;border-radius:28px;box-shadow:6px 6px 0 #302742}
+.pp.t-humour .blk img{border:2px solid #302742;border-radius:18px}
+@media(max-width:760px){.pp .ph.split{grid-template-columns:minmax(0,1fr)}.pp .pfig{order:-1;max-width:460px}}

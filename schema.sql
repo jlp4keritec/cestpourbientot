@@ -7,7 +7,7 @@ create table public.pages (
   titre text not null check (char_length(titre) between 1 and 80),
   sous_titre text check (char_length(sous_titre) <= 160),
   fin timestamptz not null check (fin < '3000-01-01'),
-  theme text not null default 'alerte' check (theme in ('alerte','secret','cosmos','sang','labo')),
+  theme text not null default 'alerte' check (theme in ('alerte','secret','cosmos','sang','labo','propagande','apocalypse','vigilance','humour')),
   accent text not null default '#d8221a' check (accent ~ '^#[0-9a-fA-F]{6}$'),
   hero text,
   blocs jsonb not null default '[]' check (jsonb_typeof(blocs) = 'array' and jsonb_array_length(blocs) <= 4 and pg_column_size(blocs) < 8000),

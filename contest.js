@@ -7,7 +7,9 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 const api=(path,opt={})=>fetch(CFG.url+'/rest/v1/'+path,{...opt,headers:{apikey:CFG.key,'Content-Type':'application/json',...(opt.headers||{})}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.status===204||r.status===201&&!opt.want?null:r.json()});
 const fmt=iso=>{const d=new Date(iso);if(isNaN(d))return '';return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'})+', '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':',' h ')};
-const THEMES={alerte:'Alerte jaune',secret:'Dossier secret',cosmos:'Nuit cosmique',sang:'Rouge apocalypse',labo:'Laboratoire'};
+const THEMES={propagande:'Affiche : propagande des machines',apocalypse:'Affiche : apocalypse technologique',vigilance:'Affiche : centre d\'alerte mondial',humour:'Affiche : apocalypse humoristique',alerte:'Alerte jaune',secret:'Dossier secret',cosmos:'Nuit cosmique',sang:'Rouge apocalypse',labo:'Laboratoire'};
+const ART={propagande:'modeles/propagande.svg',apocalypse:'modeles/apocalypse.webp',vigilance:'modeles/alerte.svg',humour:'modeles/humour.svg'};
+const MAST={propagande:['Bureau de la transition robotique','Circulaire officielle · Parodie'],apocalypse:['Fin du monde imminente','Protocole Ω · Parodie'],vigilance:['Centre mondial de vigilance IA','● Exercice fictif · Parodie'],humour:['Le grand remplacement… logiciel','Mise à jour prévue · Parodie']};
 const okImg=u=>typeof u==='string'&&(u.startsWith('data:image/')||(live&&u.startsWith(CFG.url+'/storage/v1/object/public/images/')));
 const okColor=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#d8221a';
 
@@ -22,11 +24,13 @@ const renderPage=(d,el)=>{
   const th=THEMES[d.theme]?d.theme:'alerte';
   el.className='pp t-'+th;el.style.setProperty('--a',okColor(d.accent));
   const blocs=(Array.isArray(d.blocs)?d.blocs:[]).filter(b=>b&&(b.titre||b.texte||okImg(b.img))).slice(0,4);
-  el.innerHTML=`<header class="ph"><span class="tagp">Prophétie officielle de ${esc(d.pseudo||'Anonyme')}</span>
+  const art=ART[th],pic=okImg(d.hero)?d.hero:art,mast=MAST[th];
+  const head=`<div class="ptxt"><span class="tagp">Prophétie officielle de ${esc(d.pseudo||'Anonyme')}</span>
   <h1>${esc(d.titre||'Titre de votre prophétie')}</h1>${d.sous_titre?`<p class="sub">${esc(d.sous_titre)}</p>`:''}
   <div class="clk" data-fin="${esc(d.fin||'')}"><div><b>0</b>jours</div><div><b>00</b>heures</div><div><b>00</b>min</div><div><b>00</b>sec</div></div>
-  <p class="when">${d.fin?esc(fmt(d.fin)):'Choisissez une date'}</p></header>
-  ${okImg(d.hero)?`<img class="hero" src="${esc(d.hero)}" alt="">`:''}
+  <p class="when">${d.fin?esc(fmt(d.fin)):'Choisissez une date'}</p></div>`;
+  el.innerHTML=(art?`${mast?`<div class="pmast"><span>${esc(mast[0])}</span><span>${esc(mast[1])}</span></div>`:''}<header class="ph split"${th==='apocalypse'?` style="--bgimg:url('${esc(pic)}')"`:''}>${head}${th==='apocalypse'?'':`<figure class="pfig"><img src="${esc(pic)}" alt=""></figure>`}</header>`
+   :`<header class="ph">${head}</header>${okImg(d.hero)?`<img class="hero" src="${esc(d.hero)}" alt="">`:''}`)+`
   ${blocs.length?`<div class="blocks">${blocs.map(b=>`<section class="blk${okImg(b.img)?'':' noimg'}"><div>${b.titre?`<h2>${esc(b.titre)}</h2>`:''}<p>${esc(b.texte||'')}</p></div>${okImg(b.img)?`<img src="${esc(b.img)}" alt="">`:''}</section>`).join('')}</div>`:''}
   <footer class="pf"><span>Une page du concours <b>C'est pour bientôt</b></span><span>Ceci est une parodie.</span></footer>`;
   tick();
@@ -67,6 +71,7 @@ if(page==='creer'){
   $('theme').innerHTML=Object.entries(THEMES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   const dr=LS.get('fdm-draft',null);
   if(dr)for(const el of f.elements)if(el.name&&el.type!=='file'&&dr[el.name]!=null)el.value=dr[el.name];
+  const hm=location.hash.match(/^#modele-([a-z]+)$/);if(hm&&THEMES[hm[1]])f.elements.theme.value=hm[1];
   const t=new Date();t.setDate(t.getDate()+1);f.elements.date.min=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
   f.addEventListener('input',upd);
   f.addEventListener('change',async ev=>{
