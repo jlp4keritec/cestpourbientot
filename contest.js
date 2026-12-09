@@ -54,6 +54,7 @@ const upload=async dataUrl=>{
   return CFG.url+'/storage/v1/object/public/images/'+name;
 };
 
+window.FDM={CFG,esc,fmt,THEMES,renderPage,okImg};
 const page=document.body.dataset.page;
 
 /* ---------- éditeur ---------- */

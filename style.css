@@ -205,3 +205,14 @@ a{color:inherit}
 .pp .clk div{container-type:inline-size;overflow:hidden}
 .pp .clk b,.pp.t-propagande .clk b,.pp.t-apocalypse .clk b,.pp.t-vigilance .clk b,.pp.t-humour .clk b{font-size:min(64px,50cqi)}
 .pp .clk div:first-child b{font-size:min(64px,38cqi)}
+/* modération */
+.mlist{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.mrow{border:3px solid var(--line);background:var(--paper);padding:14px 16px;display:grid;gap:10px}
+.mhead{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.mhead strong{font:400 22px/1.1 Anton,Impact,sans-serif}
+.mhead .muted{color:var(--soft);font-size:14px}
+.st{background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:2px 8px}.st.on{background:#1f7a3a}
+.mact{display:flex;flex-wrap:wrap;gap:8px}.mact button{min-height:44px;padding:6px 14px;font-size:15px;box-shadow:2px 2px 0 var(--line)}
+.medit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.mprev{border:3px solid var(--line);max-height:80vh;overflow:auto}
+@media(max-width:860px){.medit{grid-template-columns:minmax(0,1fr)}}
