@@ -201,3 +201,7 @@ a{color:inherit}
 .pp.t-humour .pfig img{border:2px solid #302742;border-radius:28px;box-shadow:6px 6px 0 #302742}
 .pp.t-humour .blk img{border:2px solid #302742;border-radius:18px}
 @media(max-width:760px){.pp .ph.split{grid-template-columns:minmax(0,1fr)}.pp .pfig{order:-1;max-width:460px}}
+.pp .clk{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr))}
+.pp .clk div{container-type:inline-size;overflow:hidden}
+.pp .clk b,.pp.t-propagande .clk b,.pp.t-apocalypse .clk b,.pp.t-vigilance .clk b,.pp.t-humour .clk b{font-size:min(64px,50cqi)}
+.pp .clk div:first-child b{font-size:min(64px,38cqi)}
