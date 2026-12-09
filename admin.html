@@ -9,7 +9,7 @@
 <title>Modération · C'est pour bientôt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796847723">
+<link rel="stylesheet" href="style.css?v=1796849112">
 </head>
 <body data-page="admin">
 <div class="hazard" aria-hidden="true"></div>
@@ -17,9 +17,10 @@
 <main class="band"><div class="wrap">
  <h1>Comité de vigilance humaine</h1>
  <form class="f" id="login" style="max-width:460px;margin-top:20px" novalidate>
-  <p style="margin:0">Espace réservé au modérateur. Entrez votre adresse : vous recevrez un lien de connexion.</p>
+  <p style="margin:0">Espace réservé au modérateur. Entrez votre adresse et votre mot de passe, ou laissez le mot de passe vide pour recevoir un lien par e-mail.</p>
   <label>Adresse e-mail<input id="email" type="email" autocomplete="email" required></label>
-  <button type="submit">Recevoir le lien</button>
+  <label>Mot de passe <small>(facultatif)</small><input id="pw" type="password" autocomplete="current-password"></label>
+  <button type="submit">Se connecter</button>
   <p id="lmsg" role="status" style="margin:0"></p>
  </form>
  <div id="board" hidden>
@@ -35,7 +36,7 @@
   <ul class="mlist" id="list"></ul>
  </div>
 </div></main>
-<script src="contest.js?v=1796847723"></script>
-<script src="admin.js?v=1796847723"></script>
+<script src="contest.js?v=1796849112"></script>
+<script src="admin.js?v=1796849112"></script>
 </body>
 </html>

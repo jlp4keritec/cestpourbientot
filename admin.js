@@ -32,10 +32,20 @@ const say=t=>{$('msg').textContent=t};
 
 const show=()=>{$('login').hidden=!!ses;$('board').hidden=!ses;if(ses)load()};
 $('login').addEventListener('submit',async ev=>{
-  ev.preventDefault();const email=$('email').value.trim();if(!email)return;
-  $('lmsg').textContent='Envoi…';
-  const r=await auth('otp',{email,create_user:false,options:{email_redirect_to:location.origin+location.pathname}}).catch(()=>null);
-  $('lmsg').textContent=r&&r.ok?'Lien envoyé. Ouvrez votre boîte mail et cliquez dessus depuis cet appareil.':'Envoi impossible. Vérifiez l\'adresse (elle doit être celle du modérateur).';
+  ev.preventDefault();const email=$('email').value.trim(),pw=$('pw').value;if(!email)return;
+  $('lmsg').textContent='Connexion…';
+  try{
+    if(pw){
+      const r=await auth('token?grant_type=password',{email,password:pw});const j=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(j.error_description||j.msg||j.message||('erreur '+r.status));
+      ses={at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000};try{localStorage.setItem(K,JSON.stringify(ses))}catch(e){}
+      $('lmsg').textContent='';$('pw').value='';show();
+    }else{
+      const r=await auth('otp',{email,create_user:false,options:{email_redirect_to:location.origin+location.pathname}});const j=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(j.error_description||j.msg||j.message||('erreur '+r.status));
+      $('lmsg').textContent='Lien envoyé. Ouvrez votre boîte mail et cliquez dessus depuis cet appareil.';
+    }
+  }catch(e){$('lmsg').textContent='Échec : '+e.message}
 });
 $('out').addEventListener('click',logout);
 
