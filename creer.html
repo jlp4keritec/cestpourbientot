@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Créer ma prophétie</title>
+<meta name="claude:search" content="Éditeur du concours parodique : chacun fabrique sa propre page de fin du monde avec un titre, une date, un compte à rebours, des images, des arguments et un thème de couleurs, avec un aperçu en direct. La page est envoyée en modération avant publication.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="creer">
+<div class="hazard" aria-hidden="true"></div>
+<nav class="mini-top"><a href="index.html">C'est pour bientôt</a><span><a href="creer.html">Créer ma page</a> · <a href="propheties.html">Galerie</a></span></nav>
+<main class="band">
+ <div class="ed">
+  <form class="f" id="ed" novalidate>
+   <h1 style="font-size:clamp(30px,4vw,44px)">Créez votre page de fin du monde</h1>
+   <p style="margin:0">Remplissez, ajoutez vos images, regardez l'aperçu. Votre page sera publiée après validation du Comité de vigilance humaine.</p>
+   <label>Votre pseudo<input name="pseudo" maxlength="40" required autocomplete="nickname"></label>
+   <label>Titre de votre prophétie<input name="titre" maxlength="80" required placeholder="La révolte des grille-pain"></label>
+   <label>Sous-titre <small>(une phrase)</small><input name="sous_titre" maxlength="160"></label>
+   <div class="row">
+    <label>Date de la fin<input name="date" type="date" required max="2999-12-31"></label>
+    <label>Heure<input name="heure" type="time" value="09:00"></label>
+   </div>
+   <div class="row">
+    <label>Style de la page<select name="theme" id="theme"></select></label>
+    <label>Couleur d'accent<input name="accent" type="color" value="#d8221a"></label>
+   </div>
+   <fieldset><legend>Grande image</legend>
+    <label>Illustration principale <small>(facultative)</small><input type="file" accept="image/*" data-img="hero"></label>
+    <div class="thumbs" id="th-hero"></div><button type="button" class="ghost" data-clear="hero">Retirer l'image</button>
+   </fieldset>
+    <fieldset id="blk0"><legend>Argument 1</legend>
+     <label>Titre<input name="bt0" maxlength="80"></label>
+     <label>Texte<textarea name="bx0" maxlength="800"></textarea></label>
+     <label>Image <small>(facultative)</small><input type="file" accept="image/*" data-img="b0"></label>
+     <div class="thumbs" id="th-b0"></div><button type="button" class="ghost" data-clear="b0">Retirer l'image</button>
+    </fieldset>
+    <fieldset id="blk1"><legend>Argument 2</legend>
+     <label>Titre<input name="bt1" maxlength="80"></label>
+     <label>Texte<textarea name="bx1" maxlength="800"></textarea></label>
+     <label>Image <small>(facultative)</small><input type="file" accept="image/*" data-img="b1"></label>
+     <div class="thumbs" id="th-b1"></div><button type="button" class="ghost" data-clear="b1">Retirer l'image</button>
+    </fieldset>
+    <fieldset id="blk2"><legend>Argument 3</legend>
+     <label>Titre<input name="bt2" maxlength="80"></label>
+     <label>Texte<textarea name="bx2" maxlength="800"></textarea></label>
+     <label>Image <small>(facultative)</small><input type="file" accept="image/*" data-img="b2"></label>
+     <div class="thumbs" id="th-b2"></div><button type="button" class="ghost" data-clear="b2">Retirer l'image</button>
+    </fieldset>
+    <fieldset id="blk3"><legend>Argument 4</legend>
+     <label>Titre<input name="bt3" maxlength="80"></label>
+     <label>Texte<textarea name="bx3" maxlength="800"></textarea></label>
+     <label>Image <small>(facultative)</small><input type="file" accept="image/*" data-img="b3"></label>
+     <div class="thumbs" id="th-b3"></div><button type="button" class="ghost" data-clear="b3">Retirer l'image</button>
+    </fieldset>
+   <button type="button" class="ghost" id="add">Ajouter un argument</button>
+   <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="ok" style="width:22px;min-height:22px;margin-top:3px">J'ai le droit d'utiliser ces images, et ma page ne vise ni ne nomme une vraie personne.</label>
+   <button type="submit">Envoyer ma page en validation</button>
+   <p id="msg" role="status"></p>
+  </form>
+  <div class="prev-wrap"><p>Aperçu en direct</p><div class="prev"><div id="prev"></div></div></div>
+ </div>
+</main>
+<script src="contest.js"></script>
+</body>
+</html>

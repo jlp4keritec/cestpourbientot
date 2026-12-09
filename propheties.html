@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galerie des prophéties</title>
+<meta name="claude:search" content="Galerie du concours parodique de fin du monde : les pages créées par les participants et validées par le modérateur, avec leur date, une image et un bouton de vote pour la prophétie la plus crédible. On peut trier par votes, par date la plus proche ou par nouveauté.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="galerie">
+<div class="hazard" aria-hidden="true"></div>
+<nav class="mini-top"><a href="index.html">C'est pour bientôt</a><span><a href="creer.html">Créer ma page</a> · <a href="propheties.html">Galerie</a></span></nav>
+<main class="band">
+ <div class="wrap">
+  <h1>Galerie des prophéties</h1>
+  <p class="lead">Chaque page a été validée par le Comité de vigilance humaine. Votez pour la plus crédible. <a href="creer.html">Créer la vôtre</a>.</p>
+  <div class="bar2">
+   <strong id="count">Chargement…</strong>
+   <div class="seg" role="group" aria-label="Trier">
+    <button type="button" data-sort="votes" aria-pressed="true">Les plus crédibles</button>
+    <button type="button" data-sort="date" aria-pressed="false">Les plus proches</button>
+    <button type="button" data-sort="new" aria-pressed="false">Récentes</button>
+   </div>
+  </div>
+  <ul class="gal" id="gal"></ul>
+  <p class="demo" id="demo" hidden>Aperçu : ces prophéties sont des exemples. Sur le site en ligne, ce seront les pages validées des participants.</p>
+ </div>
+</main>
+<script src="contest.js"></script>
+</body>
+</html>
