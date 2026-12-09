@@ -1,11 +1,11 @@
 /* Concours « C'est pour bientôt » : éditeur, galerie et pages des participants */
 {
-const CFG={url:'',key:''}; // à remplir : URL du projet Supabase et clé publique (anon)
+const CFG={url:'https://mcxrzsodtvrazynfyohd.supabase.co',key:'sb_publishable_MslPXIHJ8uMMG4RkSojC1Q_3pn5i6IZ'}; // à remplir : URL du projet Supabase et clé publique (anon)
 const live=!!(CFG.url&&CFG.key);
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const api=(path,opt={})=>fetch(CFG.url+'/rest/v1/'+path,{...opt,headers:{apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json',...(opt.headers||{})}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.status===204||r.status===201&&!opt.want?null:r.json()});
+const api=(path,opt={})=>fetch(CFG.url+'/rest/v1/'+path,{...opt,headers:{apikey:CFG.key,'Content-Type':'application/json',...(opt.headers||{})}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.status===204||r.status===201&&!opt.want?null:r.json()});
 const fmt=iso=>{const d=new Date(iso);if(isNaN(d))return '';return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'})+', '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}).replace(':',' h ')};
 const THEMES={alerte:'Alerte jaune',secret:'Dossier secret',cosmos:'Nuit cosmique',sang:'Rouge apocalypse',labo:'Laboratoire'};
 const okImg=u=>typeof u==='string'&&(u.startsWith('data:image/')||(live&&u.startsWith(CFG.url+'/storage/v1/object/public/images/')));
@@ -45,7 +45,7 @@ const shrink=(file,max)=>new Promise((res,rej)=>{
 const upload=async dataUrl=>{
   const blob=await (await fetch(dataUrl)).blob();
   const name=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))+'.jpg';
-  const r=await fetch(CFG.url+'/storage/v1/object/images/'+name,{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'image/jpeg'},body:blob});
+  const r=await fetch(CFG.url+'/storage/v1/object/images/'+name,{method:'POST',headers:{apikey:CFG.key,'Content-Type':'image/jpeg'},body:blob});
   if(!r.ok)throw new Error('upload');
   return CFG.url+'/storage/v1/object/public/images/'+name;
 };
