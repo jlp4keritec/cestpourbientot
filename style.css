@@ -37,7 +37,8 @@ h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:18px}
 .calc td{padding:9px 0;border-bottom:1px dashed var(--soft);vertical-align:top}
 .calc td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:12px}
 .calc tr:last-child td{border-bottom:3px solid var(--line);color:var(--red);font-size:18px}
-.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.crit{grid-template-columns:minmax(0,1fr)}}
 .c{position:relative;border:3px solid var(--line);background:var(--bg);padding:22px 20px 18px;overflow:hidden}
 .c .cl{position:absolute;right:-6px;top:-30px;font:400 150px/1 Anton,Impact,sans-serif;color:var(--red);opacity:.18;pointer-events:none}
 .c h3,.h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;line-height:1.1;margin:0 0 8px}
