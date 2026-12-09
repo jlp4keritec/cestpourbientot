@@ -7,6 +7,7 @@ let ses=null,rows=[],filt='attente',openId=null;
 try{ses=JSON.parse(localStorage.getItem(K))}catch(e){}
 
 /* retour du lien magique : #access_token=…&refresh_token=…&expires_in=… */
+if(location.hash.includes('error_description=')){const h=new URLSearchParams(location.hash.slice(1));setTimeout(()=>{$('lmsg').textContent='Lien refusé : '+h.get('error_description')},0);history.replaceState(null,'',location.pathname)}
 if(location.hash.includes('access_token=')){
   const h=new URLSearchParams(location.hash.slice(1));
   ses={at:h.get('access_token'),rt:h.get('refresh_token'),exp:Date.now()+(+h.get('expires_in')||3600)*1000};
