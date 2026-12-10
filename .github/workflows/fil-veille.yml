@@ -1,0 +1,20 @@
+name: Fil de veille IA
+on:
+  schedule:
+    - cron: '17 5 * * *'   # chaque jour vers 6 h 17, heure de Paris (hiver)
+  workflow_dispatch:         # bouton « Run workflow » pour lancer à la main
+permissions:
+  contents: read
+jobs:
+  fil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/fil.mjs
+        env:
+          SUPABASE_URL: https://mcxrzsodtvrazynfyohd.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
