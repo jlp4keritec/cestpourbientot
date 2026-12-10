@@ -10,7 +10,7 @@
 <meta name="claude:search" content="Page parodique en français avec un grand compte à rebours vers la prise de pouvoir de l'intelligence artificielle, fixée au lundi 4 février 2030 à 9 h. Elle ressemble à une affiche d'alerte jaune et noire, avec une tour d'IA menaçante, la théorie des trois C (une consigne mal écrite, boostée par l'énergie de fusion et le calcul quantique) qui justifie la date, une jauge de menace, un bouton pour remercier l'IA et un concours où chacun propose sa propre date et sa théorie, sous forme d'une page illustrée qu'il crée lui-même, publiée après modération dans une galerie où l'on vote. Genre : compte à rebours humoristique, fin du monde, apocalypse robot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796925012">
+<link rel="stylesheet" href="style.css?v=1796926060">
 </head>
 <body>
 <div class="hazard" aria-hidden="true"></div>
@@ -35,6 +35,27 @@
  </div>
 </header>
 
+<div class="hazard" aria-hidden="true"></div>
+
+<section class="band menace" id="mj" data-level="2" aria-labelledby="mj-h">
+ <div class="wrap mj-grid">
+  <div class="mj-gauge" aria-hidden="true">
+   <svg viewBox="0 0 200 116">
+    <path d="M14 104 A86 86 0 0 1 49 35" stroke="#3aa655" /><path d="M49 35 A86 86 0 0 1 100 18" stroke="#b8c22a" /><path d="M100 18 A86 86 0 0 1 151 35" stroke="#f0a20c" /><path d="M151 35 A86 86 0 0 1 172 58" stroke="#e8611a" /><path d="M172 58 A86 86 0 0 1 186 104" stroke="#d8221a" />
+    <g id="mj-needle" style="transform-origin:100px 104px;transform:rotate(-90deg)"><path d="M97 104 L100 30 L103 104 Z" fill="currentColor"/></g>
+    <circle cx="100" cy="104" r="9" fill="currentColor"/>
+   </svg>
+   <span id="mj-score" class="mj-score">… / 100</span>
+  </div>
+  <div>
+   <p class="tag">Menace du jour</p>
+   <h2 id="mj-h"><span id="mj-name">Analyse en cours…</span></h2>
+   <p class="mj-txt" id="mj-txt">Nos capteurs lisent l'actualité de l'IA.</p>
+   <p class="note" id="mj-why"></p>
+   <p class="mj-top" id="mj-top" hidden>Article le plus inquiétant : <a href="veille.html"><span id="mj-top-t"></span></a> <span class="fsrc" id="mj-top-s"></span></p>
+  </div>
+ </div>
+</section>
 <div class="hazard" aria-hidden="true"></div>
 
 <section class="band paper">
@@ -179,6 +200,7 @@ show();
 $('merci').addEventListener('click',()=>{n++;try{localStorage.setItem('fdm-merci',String(n))}catch(e){}show();});
 }
 </script>
-<script src="contest.js?v=1796925012"></script>
+<script src="contest.js?v=1796926060"></script>
+<script src="menace.js?v=1796926060"></script>
 </body>
 </html>

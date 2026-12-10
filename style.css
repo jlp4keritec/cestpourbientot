@@ -248,3 +248,18 @@ a{color:inherit}
 .fsrc{font-size:13px;font-weight:800;color:#fff;background:var(--ink);padding:2px 8px;border-radius:99px;white-space:nowrap}.fsrc.fun{background:var(--red)}
 #more{margin-top:14px}
 @media(max-width:560px){.fitem{grid-template-columns:52px minmax(0,1fr)}.fsrc{grid-column:2;justify-self:start}}
+/* menace du jour */
+.menace{background:var(--ink);color:var(--bg)}
+.menace .note{color:inherit;opacity:.8}
+.mj-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.mj-gauge{position:relative;color:var(--bg)}
+.mj-gauge svg{width:100%;height:auto;display:block;overflow:visible}
+.mj-gauge path[stroke]{fill:none;stroke-width:18}
+#mj-needle{transition:transform 1.6s cubic-bezier(.3,1.5,.5,1)}
+.mj-score{display:block;text-align:center;font:400 28px/1 Anton,Impact,sans-serif;margin-top:6px}
+.menace h2{font-size:clamp(34px,5vw,60px);margin:6px 0 4px}
+.menace[data-level="3"] h2,.menace[data-level="4"] h2{color:#ff4a3d}
+.mj-txt{font-size:19px;margin:0 0 8px}
+.mj-top a{color:inherit;font-weight:700}
+@media(max-width:700px){.mj-grid{grid-template-columns:minmax(0,1fr)}.mj-gauge{max-width:300px}}
+@media(prefers-reduced-motion:reduce){#mj-needle{transition:none}}
