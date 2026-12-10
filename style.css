@@ -226,3 +226,4 @@ a{color:inherit}
 .links .src{font-weight:800;color:var(--red);font-size:14px}
 .links .url{font-size:13px;color:var(--soft);margin-top:4px}
 @media(prefers-reduced-motion:reduce){.links a{transition:none}}
+.tabs{display:inline-flex;margin:8px 0 4px}.tabs button{min-width:120px;font-size:17px}
