@@ -33,7 +33,7 @@ function parse(xml) {
 const rows = [];
 for (const f of FEEDS) {
   try {
-    const r = await fetch(f.url, { headers: { 'User-Agent': 'cestpourbientot-veille/1.0 (+https://cestpourbientot.eu/veille.html)' }, signal: AbortSignal.timeout(20000) });
+    const r = await fetch(f.url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; cestpourbientot-veille/1.0; +https://cestpourbientot.eu/veille.html)', Accept: 'application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.8' }, signal: AbortSignal.timeout(20000) });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const all = parse(await r.text());
     const keep = all.filter(a => /^https?:\/\//.test(a.lien) && a.titre && (!f.filtre || IA.test(a.titre + ' ' + a.resume)));

@@ -15,6 +15,7 @@ alter table public.articles enable row level security;
 
 -- Le public lit les articles non masqués ; personne ne peut écrire depuis le site.
 grant select on public.articles to anon, authenticated;
+grant select, insert on public.articles to service_role;
 create policy "lecture du fil" on public.articles for select using (not masque);
 -- Le modérateur peut masquer un article.
 grant update on public.articles to authenticated;
