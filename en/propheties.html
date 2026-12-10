@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://mcxrzsodtvrazynfyohd.supabase.co; connect-src 'self' data: https://mcxrzsodtvrazynfyohd.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallery of prophecies</title>
+<link rel="alternate" hreflang="fr" href="https://cestpourbientot.eu/propheties.html">
+<meta name="claude:search" content="Galerie du concours parodique de fin du monde : les pages créées par les participants et validées par le modérateur, avec leur date, une image et un bouton de vote pour la prophétie la plus crédible. On peut trier par votes, par date la plus proche ou par nouveauté.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=1796926366">
+</head>
+<body data-page="galerie">
+<div class="hazard" aria-hidden="true"></div>
+<nav class="mini-top"><a href="index.html">Coming Soon</a><span><a href="creer.html">Create my page</a> · <a href="propheties.html">Gallery</a> · <a href="quiz.html">Quiz</a> · <a href="veille.html" class="nav-hot">AI watch</a> · <a href="../propheties.html" hreflang="fr" lang="fr">FR</a></span></nav>
+<main class="band">
+ <div class="wrap">
+  <h1>Gallery of prophecies</h1>
+  <p class="lead">Every page has been approved by the Human Vigilance Committee. Vote for the most credible. <a href="creer.html">Create yours</a>. Pages are written by participants, mostly in French.</p>
+  <h2 style="margin-top:8px">The official posters</h2>
+  <p style="margin:-8px 0 16px">Four visions of the end, signed by the Committee (in French). Open them, or use their style for your own page.</p>
+  <ul class="gal" style="margin-bottom:clamp(32px,5vw,56px);grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))">
+   <li class="card"><a class="pic" href="../affiches/propagande.html"><img src="../modeles/propagande.svg" alt=""></a><div class="bd"><h3>Machine propaganda</h3><span class="dt">Monday 4 February 2030, 09:00</span><span>by the Human Vigilance Committee</span><div class="row"><a href="../affiches/propagande.html">See the poster</a><a href="creer.html#modele-propagande">Use this style</a></div></div></li>
+   <li class="card"><a class="pic" href="../affiches/apocalypse.html"><img src="../modeles/apocalypse.webp" alt=""></a><div class="bd"><h3>Tech apocalypse</h3><span class="dt">Monday 4 February 2030, 09:00</span><span>by the Human Vigilance Committee</span><div class="row"><a href="../affiches/apocalypse.html">See the poster</a><a href="creer.html#modele-apocalypse">Use this style</a></div></div></li>
+   <li class="card"><a class="pic" href="../affiches/alerte-mondiale.html"><img src="../modeles/alerte.svg" alt=""></a><div class="bd"><h3>World alert centre</h3><span class="dt">Monday 4 February 2030, 09:00</span><span>by the Human Vigilance Committee</span><div class="row"><a href="../affiches/alerte-mondiale.html">See the poster</a><a href="creer.html#modele-vigilance">Use this style</a></div></div></li>
+   <li class="card"><a class="pic" href="../affiches/humour.html"><img src="../modeles/humour.svg" alt=""></a><div class="bd"><h3>Funny apocalypse</h3><span class="dt">Monday 4 February 2030, 09:00</span><span>by the Human Vigilance Committee</span><div class="row"><a href="../affiches/humour.html">See the poster</a><a href="creer.html#modele-humour">Use this style</a></div></div></li>
+  </ul>
+  <h2>Participants’ prophecies</h2>
+  <div class="bar2">
+   <strong id="count">Loading…</strong>
+   <div class="seg" role="group" aria-label="Sort">
+    <button type="button" data-sort="votes" aria-pressed="true">Most credible</button>
+    <button type="button" data-sort="date" aria-pressed="false">Soonest</button>
+    <button type="button" data-sort="new" aria-pressed="false">Newest</button>
+   </div>
+  </div>
+  <ul class="gal" id="gal"></ul>
+  <p class="demo" id="demo" hidden>Preview: these prophecies are examples.</p>
+ </div>
+</main>
+<script src="../contest.js?v=1796926366"></script>
+</body>
+</html>

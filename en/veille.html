@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://mcxrzsodtvrazynfyohd.supabase.co; connect-src 'self' data: https://mcxrzsodtvrazynfyohd.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI watch · Coming Soon</title>
+<link rel="alternate" hreflang="fr" href="https://cestpourbientot.eu/veille.html">
+<meta name="description" content="A selection of podcasts, media and reports to follow the questions raised by artificial intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=1796926366">
+</head>
+<body>
+<div class="hazard" aria-hidden="true"></div>
+<nav class="mini-top"><a href="index.html">Coming Soon</a><span><a href="creer.html">Create my page</a> · <a href="propheties.html">Gallery</a> · <a href="quiz.html">Quiz</a> · <a href="veille.html" class="nav-hot">AI watch</a> · <a href="../veille.html" hreflang="fr" lang="fr">FR</a></span></nav>
+<main class="band"><div class="wrap">
+  <h1>AI watch: laugh or worry</h1>
+  <p class="lead">This site is a parody, but the questions it raises are real. Here is what to read to laugh at AI, or take it seriously. Most sources are in French or English.</p>
+  <div class="seg tabs" role="tablist" aria-label="Source type">
+   <button type="button" role="tab" id="t-fil" aria-controls="fil-tab" aria-selected="true" aria-pressed="true">The feed</button>
+   <button type="button" role="tab" id="t-drole" aria-controls="drole" aria-selected="false" aria-pressed="false">Funny</button>
+   <button type="button" role="tab" id="t-serieux" aria-controls="serieux" aria-selected="false" aria-pressed="false">Serious</button>
+  </div>
+  <section id="fil-tab" role="tabpanel" aria-labelledby="t-fil">
+   <h2 style="margin-top:clamp(24px,3vw,36px)">The AI news feed</h2>
+   <p style="margin:-8px 0 14px">The latest articles from our sources, collected automatically every morning. The whole history stays searchable.</p>
+   <div class="fbar">
+    <div class="seg fcats" role="group" aria-label="Category"><button type="button" data-c="" aria-pressed="true">All</button><button type="button" data-c="drole" aria-pressed="false">Funny</button><button type="button" data-c="serieux" aria-pressed="false">Serious</button></div>
+    <label class="fsearch"><span class="sr">Search the history</span><input id="fq" type="search" placeholder="Search the history…" autocomplete="off"></label>
+   </div>
+   <ul class="fil" id="fil"></ul>
+   <p id="fstat" role="status"></p>
+   <button type="button" id="more" hidden>See older articles</button>
+  </section>
+  <section id="drole" role="tabpanel" aria-labelledby="t-drole" hidden>
+   <h2 style="margin-top:clamp(24px,3vw,36px)">Laughing at AI</h2>
+   <ul class="links">
+    <li><a href="https://www.aiweirdness.com" target="_blank" rel="noopener noreferrer"><strong>AI Weirdness</strong><span class="src">Janelle Shane</span><span>A researcher gets AIs to do silly things: cat names, absurd recipes, terrible pick-up lines.</span><span class="url">aiweirdness.com ↗</span></a></li>
+    <li><a href="https://xkcd.com/1838/" target="_blank" rel="noopener noreferrer"><strong>« Machine Learning »</strong><span class="src">xkcd</span><span>The cult comic that sums up machine learning in a single panel.</span><span class="url">xkcd.com ↗</span></a></li>
+    <li><a href="https://xkcd.com/2173/" target="_blank" rel="noopener noreferrer"><strong>« Trained a Neural Net »</strong><span class="src">xkcd</span><span>The sequel, just as accurate and just as cruel.</span><span class="url">xkcd.com ↗</span></a></li>
+    <li><a href="https://next.ink/8901/105360-flock-face-aux-intelligences-artificielles/" target="_blank" rel="noopener noreferrer"><strong>Flock face aux intelligences… artificielles</strong><span class="src">Next</span><span>Flock’s satirical comic about AI madness (in French).</span><span class="url">next.ink ↗</span></a></li>
+    <li><a href="https://www.ladn.eu/mondes-creatifs/comment-survivre-a-lia-et-a-sa-mere/" target="_blank" rel="noopener noreferrer"><strong>Comment survivre à l'IA (et à sa mère) ?</strong><span class="src">L'ADN</span><span>Cartoonist Joann Sfar takes on artificial intelligence (in French).</span><span class="url">ladn.eu ↗</span></a></li>
+    <li><a href="https://tylervigen.com/spurious-correlations" target="_blank" rel="noopener noreferrer"><strong>Spurious Correlations</strong><span class="src">Tyler Vigen</span><span>Absurd correlations, with fake scientific papers written by an AI.</span><span class="url">tylervigen.com ↗</span></a></li>
+    <li><a href="https://horizons.service.canada.ca/fr/2020/02/28/humour-de-robot-a-la-recherche-de-la-singu-hilarite" target="_blank" rel="noopener noreferrer"><strong>Humour de robot : à la recherche de la singu-hilarité</strong><span class="src">Horizons de politiques Canada</span><span>Can an AI really be funny? Spoiler: not yet (in French).</span><span class="url">horizons.service.canada.ca ↗</span></a></li>
+   </ul>
+  </section>
+  <section id="serieux" role="tabpanel" aria-labelledby="t-serieux" hidden>
+   <h2 style="margin-top:clamp(24px,3vw,36px)">Listen: podcasts and media</h2>
+   <ul class="links">
+    <li><a href="https://www.radiofrance.fr/franceinter/podcasts/cybernation" target="_blank" rel="noopener noreferrer"><strong>Cybernation</strong><span class="src">France Inter</span><span>The podcast exploring how digital tech and AI are changing our lives, democracies and freedoms (in French).</span><span class="url">radiofrance.fr ↗</span></a></li>
+    <li><a href="https://dauphine.psl.eu/podcasts/ex-machina" target="_blank" rel="noopener noreferrer"><strong>Ex Machina, l'ère des algorithmes</strong><span class="src">Université Paris Dauphine – PSL</span><span>Researchers explain what algorithms change at work, in the economy and in law (in French).</span><span class="url">dauphine.psl.eu ↗</span></a></li>
+    <li><a href="https://www.slate.fr/podcasts/une-epoque-formidable/face-a-l-ia-est-ce-que-je-compte-encore" target="_blank" rel="noopener noreferrer"><strong>Une époque formidable</strong><span class="src">Slate</span><span>Episode “Facing AI, do I still count?”, on our place as humans next to machines (in French).</span><span class="url">slate.fr ↗</span></a></li>
+    <li><a href="https://next.ink" target="_blank" rel="noopener noreferrer"><strong>Next</strong><span class="src">Independent media</span><span>Tech news, investigations and critical analysis of AI, privacy and big tech (in French).</span><span class="url">next.ink ↗</span></a></li>
+    <li><a href="https://www.publicsenat.fr/actualites/societe/sans-garde-fous-on-va-vers-des-risques-majeurs-la-mise-en-garde-de-laurence-devillers-sur-lia" target="_blank" rel="noopener noreferrer"><strong>« Sans garde-fous, on va vers des risques majeurs »</strong><span class="src">Public Sénat</span><span>Interview with researcher Laurence Devillers on the dangers of unregulated AI (in French).</span><span class="url">publicsenat.fr ↗</span></a></li>
+   </ul>
+   <h2 style="margin-top:clamp(24px,3vw,36px)">Understanding the risks</h2>
+   <ul class="links">
+    <li><a href="https://cesiafr.substack.com" target="_blank" rel="noopener noreferrer"><strong>La lettre du CeSIA</strong><span class="src">French Centre for AI Safety</span><span>The French organisation focused on advanced AI risks publishes a clear, accessible newsletter (in French).</span><span class="url">cesiafr.substack.com ↗</span></a></li>
+    <li><a href="https://yoshuabengio.org/en/publication/international-ai-safety-report-2026" target="_blank" rel="noopener noreferrer"><strong>International AI Safety Report 2026</strong><span class="src">Panel chaired by Yoshua Bengio</span><span>The major international scientific report on the capabilities and risks of general-purpose AI.</span><span class="url">yoshuabengio.org ↗</span></a></li>
+    <li><a href="https://newsletter.safe.ai" target="_blank" rel="noopener noreferrer"><strong>AI Safety Newsletter</strong><span class="src">Center for AI Safety</span><span>AI safety news, very regularly.</span><span class="url">newsletter.safe.ai ↗</span></a></li>
+    <li><a href="https://incidentdatabase.ai" target="_blank" rel="noopener noreferrer"><strong>AI Incident Database</strong><span class="src">Base collaborative</span><span>A record of real accidents and failures caused by AI, somewhere between funny and worrying.</span><span class="url">incidentdatabase.ai ↗</span></a></li>
+   </ul>
+   <h2 style="margin-top:clamp(24px,3vw,36px)">Following regulation</h2>
+   <ul class="links">
+    <li><a href="https://www.cnil.fr/fr/intelligence-artificielle" target="_blank" rel="noopener noreferrer"><strong>Intelligence artificielle</strong><span class="src">CNIL</span><span>What French and EU law says about AI and your personal data, with practical guides (in French).</span><span class="url">cnil.fr ↗</span></a></li>
+    <li><a href="https://oecd.ai" target="_blank" rel="noopener noreferrer"><strong>OECD.AI</strong><span class="src">Observatoire de l'OCDE</span><span>Public policy, figures and AI trends around the world.</span><span class="url">oecd.ai ↗</span></a></li>
+   </ul>
+  </section>
+  <p class="note" style="margin-top:28px">Selection from December 2026. These links lead to external sites, unrelated to this one.</p>
+</div></main>
+<script>
+{const tabs=[...document.querySelectorAll('[role=tab]')];
+const go=(id,focus)=>{for(const t of tabs){const on=t.getAttribute('aria-controls')===id;t.setAttribute('aria-selected',on);t.setAttribute('aria-pressed',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus()}};
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>{go(t.getAttribute('aria-controls'));history.replaceState(null,'','#'+t.getAttribute('aria-controls'))});
+ t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];go(n.getAttribute('aria-controls'),true)}})});
+const h=location.hash.slice(1);go(['serieux','drole'].includes(h)?h:'fil-tab');}
+</script>
+<script src="../veille.js?v=1796926366"></script>
+</body>
+</html>

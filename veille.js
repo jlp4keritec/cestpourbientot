@@ -3,13 +3,14 @@
 const SB='https://mcxrzsodtvrazynfyohd.supabase.co',KEY='sb_publishable_MslPXIHJ8uMMG4RkSojC1Q_3pn5i6IZ';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EN=document.documentElement.lang==='en',LOC=EN?'en-GB':'fr-FR';
 const PAGE=30;let cat='',q='',off=0,lastMonth='',busy=false,t=null;
-const day=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'Europe/Paris'});
-const month=d=>d.toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'Europe/Paris'});
+const day=d=>d.toLocaleDateString(LOC,{day:'numeric',month:'short',timeZone:'Europe/Paris'});
+const month=d=>d.toLocaleDateString(LOC,{month:'long',year:'numeric',timeZone:'Europe/Paris'});
 const load=async(reset)=>{
   if(busy)return;busy=true;
   if(reset){off=0;lastMonth='';$('fil').innerHTML='';}
-  $('more').hidden=true;$('fstat').textContent='Chargement…';
+  $('more').hidden=true;$('fstat').textContent=(EN?'Loading…':'Chargement…');
   let p=`articles?select=titre,url,source,categorie,publie_le&order=publie_le.desc&limit=${PAGE}&offset=${off}`;
   if(cat)p+='&categorie=eq.'+cat;
   if(q)p+='&titre=ilike.'+encodeURIComponent('*'+q.replace(/[*,()]/g,' ')+'*');
@@ -25,8 +26,8 @@ const load=async(reset)=>{
     }
     $('fil').insertAdjacentHTML('beforeend',h);off+=rows.length;
     $('more').hidden=rows.length<PAGE;
-    $('fstat').textContent=off?'':(q?'Aucun article ne correspond à cette recherche.':'Le fil se remplira dès la première collecte quotidienne.');
-  }catch(e){$('fstat').textContent='Impossible de charger le fil pour le moment.'}
+    $('fstat').textContent=off?'':(q?(EN?'No article matches this search.':'Aucun article ne correspond à cette recherche.'):(EN?'The feed will fill up after the first daily collection.':'Le fil se remplira dès la première collecte quotidienne.'));
+  }catch(e){$('fstat').textContent=(EN?'Cannot load the feed right now.':'Impossible de charger le fil pour le moment.')}
   busy=false;
 };
 document.querySelector('.fcats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;for(const x of document.querySelectorAll('.fcats button'))x.setAttribute('aria-pressed',x===b);load(true)});

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://mcxrzsodtvrazynfyohd.supabase.co; connect-src 'self' data: https://mcxrzsodtvrazynfyohd.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create my prophecy</title>
+<link rel="alternate" hreflang="fr" href="https://cestpourbientot.eu/creer.html">
+<meta name="claude:search" content="Éditeur du concours parodique : chacun fabrique sa propre page de fin du monde avec un titre, une date, un compte à rebours, des images, des arguments et un thème de couleurs, avec un aperçu en direct. La page est envoyée en modération avant publication.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=1796926366">
+</head>
+<body data-page="creer">
+<div class="hazard" aria-hidden="true"></div>
+<nav class="mini-top"><a href="index.html">Coming Soon</a><span><a href="creer.html">Create my page</a> · <a href="propheties.html">Gallery</a> · <a href="quiz.html">Quiz</a> · <a href="veille.html" class="nav-hot">AI watch</a> · <a href="../creer.html" hreflang="fr" lang="fr">FR</a></span></nav>
+<main class="band">
+ <div class="ed">
+  <form class="f" id="ed" novalidate>
+   <h1 style="font-size:clamp(30px,4vw,44px)">Create your end-of-the-world page</h1>
+   <p style="margin:0">Fill it in, add your images, watch the preview. Your page will be published after approval by the Human Vigilance Committee.</p>
+   <label>Your nickname<input name="pseudo" maxlength="40" required autocomplete="nickname"></label>
+   <label>Your prophecy title<input name="titre" maxlength="80" required placeholder="The toaster uprising"></label>
+   <label>Subtitle <small>(one sentence)</small><input name="sous_titre" maxlength="160"></label>
+   <div class="row">
+    <label>Date of the end<input name="date" type="date" required max="2999-12-31"></label>
+    <label>Time<input name="heure" type="time" value="09:00"></label>
+   </div>
+   <div class="row">
+    <label>Page style<select name="theme" id="theme"></select></label>
+    <label>Accent colour<input name="accent" type="color" value="#d8221a"></label>
+   </div>
+   <fieldset><legend>Main image</legend>
+    <label>Main illustration <small>(optional)</small><input type="file" accept="image/*" data-img="hero"></label>
+    <div class="thumbs" id="th-hero"></div><button type="button" class="ghost" data-clear="hero">Remove image</button>
+   </fieldset>
+    <fieldset id="blk0"><legend>Argument 1</legend>
+     <label>Title<input name="bt0" maxlength="80"></label>
+     <label>Text<textarea name="bx0" maxlength="800"></textarea></label>
+     <label>Image <small>(optional)</small><input type="file" accept="image/*" data-img="b0"></label>
+     <div class="thumbs" id="th-b0"></div><button type="button" class="ghost" data-clear="b0">Remove image</button>
+    </fieldset>
+    <fieldset id="blk1"><legend>Argument 2</legend>
+     <label>Title<input name="bt1" maxlength="80"></label>
+     <label>Text<textarea name="bx1" maxlength="800"></textarea></label>
+     <label>Image <small>(optional)</small><input type="file" accept="image/*" data-img="b1"></label>
+     <div class="thumbs" id="th-b1"></div><button type="button" class="ghost" data-clear="b1">Remove image</button>
+    </fieldset>
+    <fieldset id="blk2"><legend>Argument 3</legend>
+     <label>Title<input name="bt2" maxlength="80"></label>
+     <label>Text<textarea name="bx2" maxlength="800"></textarea></label>
+     <label>Image <small>(optional)</small><input type="file" accept="image/*" data-img="b2"></label>
+     <div class="thumbs" id="th-b2"></div><button type="button" class="ghost" data-clear="b2">Remove image</button>
+    </fieldset>
+    <fieldset id="blk3"><legend>Argument 4</legend>
+     <label>Title<input name="bt3" maxlength="80"></label>
+     <label>Text<textarea name="bx3" maxlength="800"></textarea></label>
+     <label>Image <small>(optional)</small><input type="file" accept="image/*" data-img="b3"></label>
+     <div class="thumbs" id="th-b3"></div><button type="button" class="ghost" data-clear="b3">Remove image</button>
+    </fieldset>
+   <button type="button" class="ghost" id="add">Add an argument</button>
+   <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="ok" style="width:22px;min-height:22px;margin-top:3px">I have the right to use these images, and my page does not target or name a real person.</label>
+   <button type="submit">Send my page for approval</button>
+   <p id="msg" role="status"></p>
+  </form>
+  <div class="prev-wrap"><p>Live preview</p><div class="prev"><div id="prev"></div></div></div>
+ </div>
+</main>
+<script src="../contest.js?v=1796926366"></script>
+</body>
+</html>
