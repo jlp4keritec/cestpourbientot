@@ -227,3 +227,5 @@ a{color:inherit}
 .links .url{font-size:13px;color:var(--soft);margin-top:4px}
 @media(prefers-reduced-motion:reduce){.links a{transition:none}}
 .tabs{display:inline-flex;margin:8px 0 4px}.tabs button{min-width:120px;font-size:17px}
+
+.hero-img{margin:0;aspect-ratio:auto}.hero-img img{width:100%;height:auto;display:block;border:4px solid var(--line);border-radius:6px;box-shadow:8px 8px 0 var(--line)}
