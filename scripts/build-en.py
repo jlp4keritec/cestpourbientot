@@ -3,12 +3,13 @@
 Usage : python3 scripts/build-en.py   (à relancer après toute modification d'une page FR)"""
 import re, os, sys
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
-PAGES = ['index.html', 'quiz.html', 'veille.html', 'propheties.html', 'creer.html', 'page.html']
+PAGES = ['index.html', 'quiz.html', 'veille.html', 'propheties.html', 'creer.html', 'page.html', 'singularite.html']
 
 NAV = [
  ("C'est pour bientôt</a><span>", "Coming Soon</a><span>"),
  ('>Créer ma page</a>', '>Create my page</a>'),
  ('>Galerie</a>', '>Gallery</a>'),
+ ('>Singularité</a>', '>Singularity</a>'),
  ('>Veille IA</a>', '>AI watch</a>'),
 ]
 COMMON = [
@@ -17,6 +18,7 @@ COMMON = [
 
 T = {
 'index.html': [
+ ("<b>Singularité</b> · C'est quoi, ce mot que tout le monde emploie ? Notre dossier pour les humains →", '<b>Singularity</b> · What is this word everyone keeps using? Our guide for humans →'),
  ('<title>Fin du monde imminente</title>', '<title>End of the world imminent</title>'),
  ('Page parodique en français avec un grand compte à rebours', 'Parody page in English with a big countdown'),
  ('<span class="tag">Avis à la population humaine</span>', '<span class="tag">Notice to the human population</span>'),
@@ -186,6 +188,70 @@ T = {
 'page.html': [
  ("<title>Prophétie · C'est pour bientôt</title>", '<title>Prophecy · Coming Soon</title>'),
  ('class="band">Chargement…</main>', 'class="band">Loading…</main>'),
+],
+'singularite.html': [
+ ("<title>La singularité expliquée aux humains · C'est pour bientôt</title>", '<title>The singularity explained to humans · Coming Soon</title>'),
+ ("La singularité technologique expliquée simplement : l'idée, son origine, les dates prédites, ce qu'en pensent les spécialistes et le lien avec notre compte à rebours.", 'The technological singularity explained simply: the idea, where it comes from, the predicted dates, what experts think and how it links to our countdown.'),
+ ('<meta property="og:title" content="La singularité expliquée aux humains">', '<meta property="og:title" content="The singularity explained to humans">'),
+ ("Une IA qui s'améliore elle-même, de plus en plus vite. D'où vient l'idée, qui y croit, et pourquoi elle inquiète.", 'An AI that improves itself, faster and faster. Where the idea comes from, who believes it, and why it worries people.'),
+ ('<span class="tag">Dossier pédagogique du Comité</span>', '<span class="tag">The Committee\'s explainer</span>'),
+ ("<h1>La singularité, expliquée aux humains tant qu'il en reste</h1>", '<h1>The singularity, explained to humans while there are still some</h1>'),
+ ("Vous avez entendu le mot dans un podcast, entre deux publicités pour un VPN. Voici ce qu'il veut dire, d'où il vient et pourquoi des gens très sérieux s'en inquiètent. C'est la page la plus sérieuse du site. Presque.", 'You heard the word on a podcast, between two VPN ads. Here is what it means, where it comes from and why very serious people worry about it. This is the most serious page on the site. Almost.'),
+ ("La singularité technologique, c'est le moment hypothétique où une IA devient capable de s'améliorer elle-même, de plus en plus vite, jusqu'à dépasser de très loin l'intelligence humaine. Après ce point, personne ne sait prédire la suite.", 'The technological singularity is the hypothetical moment when an AI becomes able to improve itself, faster and faster, until it far surpasses human intelligence. Beyond that point, nobody can predict what happens next.'),
+ ('<h2>Comment ça marcherait : la boucle</h2>', '<h2>How it would work: the loop</h2>'),
+ ("Des humains fabriquent une IA presque aussi douée qu'eux pour une tâche précise : fabriquer des IA.", 'Humans build an AI almost as good as they are at one specific task: building AIs.'),
+ ("Cette IA conçoit une version un peu meilleure d'elle-même.", 'That AI designs a slightly better version of itself.'),
+ ('La nouvelle version, plus maligne, conçoit la suivante, encore plus vite.', 'The new, smarter version designs the next one, even faster.'),
+ ('Chaque tour de boucle prend moins de temps que le précédent : des années, puis des mois, puis des jours, puis le temps de trouver le bouton pour couper son micro.', 'Each loop takes less time than the last: years, then months, then days, then the time it takes to find the mute button.'),
+ ("Les chercheurs appellent ça une « explosion d'intelligence ». Les assureurs appellent ça « non couvert ».", 'Researchers call it an “intelligence explosion”. Insurers call it “not covered”.'),
+ ("Courbe : l'intelligence des machines reste longtemps sous le niveau humain, puis le dépasse et monte presque à la verticale.", 'Curve: machine intelligence stays below human level for a long time, then overtakes it and shoots up almost vertically.'),
+ ('>Niveau humain<', '>Human level<'),
+ ('>Vous êtes ici<', '>You are here<'),
+ ('>(probablement)<', '>(probably)<'),
+ ('>Singularité</text>', '>Singularity</text>'),
+ ('>Temps<', '>Time<'),
+ ('<h2>Pourquoi ce mot bizarre ?</h2>', '<h2>Why such an odd word?</h2>'),
+ ("En mathématiques et en physique, une singularité est un point où les équations s'emballent et ne donnent plus de réponse, comme au centre d'un trou noir. Autour, il y a un « horizon » au-delà duquel on ne voit plus rien.", 'In maths and physics, a singularity is a point where the equations blow up and stop giving answers, like at the centre of a black hole. Around it lies a “horizon” beyond which nothing can be seen.'),
+ ("L'idée est la même : passé ce point, nos prévisions ne valent plus rien, parce qu'il faudrait deviner ce que pense quelque chose de beaucoup plus intelligent que nous. Un peu comme un hamster qui essaierait de remplir une déclaration d'impôts.", 'The idea is the same: past that point, our forecasts are worthless, because we would have to guess what something far smarter than us is thinking. A bit like a hamster trying to fill in a tax return.'),
+ ("<h2>Petite histoire d'une grande idée</h2>", '<h2>A short history of a big idea</h2>'),
+ ("Le mathématicien Stanislaw Ulam raconte une conversation avec John von Neumann sur un progrès qui s'accélère vers une « singularité », après laquelle la vie humaine ne pourrait plus continuer comme avant.", 'Mathematician Stanislaw Ulam recalls a conversation with John von Neumann about progress accelerating towards a “singularity”, after which human affairs could not continue as before.'),
+ ("Irving John Good, qui a travaillé avec Alan Turing, décrit l'« explosion d'intelligence » : la première machine ultra-intelligente sera la dernière invention dont l'homme aura besoin. À condition, précise-t-il, qu'elle soit assez docile pour nous dire comment la garder sous contrôle.", 'Irving John Good, who worked with Alan Turing, describes the “intelligence explosion”: the first ultraintelligent machine will be the last invention humans ever need to make. Provided, he adds, that it is docile enough to tell us how to keep it under control.'),
+ ('Vernor Vinge, mathématicien et auteur de science-fiction, popularise le mot. Il serait surpris, écrit-il, que ça arrive avant 2005 ou après 2030.', 'Vernor Vinge, mathematician and science-fiction author, popularises the word. He writes that he would be surprised if it happened before 2005 or after 2030.'),
+ ('Ray Kurzweil publie « The Singularity Is Near » et fixe une date : 2045.', 'Ray Kurzweil publishes “The Singularity Is Near” and sets a date: 2045.'),
+ ('ChatGPT sort. Le mot revient dans toutes les conversations, y compris au repas de Noël.', 'ChatGPT comes out. The word pops up in every conversation, Christmas dinner included.'),
+ ('Kurzweil publie « The Singularity Is Nearer » et maintient : IA de niveau humain vers 2029, singularité vers 2045.', 'Kurzweil publishes “The Singularity Is Nearer” and sticks to it: human-level AI around 2029, singularity around 2045.'),
+ ('Estimation du Comité : 4 février, 9 h. Pile dans la fourchette de Vinge.', "The Committee's estimate: 4 February, 9 am. Right inside Vinge's range."),
+ ("<h2>Les spécialistes sont-ils d'accord ?</h2>", '<h2>Do the experts agree?</h2>'),
+ ("Non. C'est même un des rares sujets où les experts se disputent autant que votre famille sur la politique.", 'No. It is one of the few topics where experts argue as much as your family does about politics.'),
+ ('<h3>Ceux qui y croient</h3>', '<h3>The believers</h3>'),
+ ("Pour eux, les progrès de l'IA s'accélèrent si vite qu'une IA capable de faire elle-même de la recherche en IA n'est plus très loin. Plusieurs patrons de laboratoires parlent ouvertement d'IA « générale » avant 2030.", 'For them, AI is progressing so fast that an AI able to do AI research by itself is not far off. Several lab bosses openly talk about “general” AI before 2030.'),
+ ('<h3>Ceux qui doutent</h3>', '<h3>The sceptics</h3>'),
+ ("D'autres rappellent que l'intelligence ne se résume pas à la puissance de calcul, que les IA actuelles font encore des erreurs grossières et que le progrès finit souvent par ralentir : la courbe en J devient une courbe en S.", "Others point out that intelligence is more than computing power, that today's AIs still make blatant mistakes, and that progress often slows down in the end: the J curve becomes an S curve."),
+ ("<h3>Ceux qui s'inquiètent quand même</h3>", '<h3>The worried anyway</h3>'),
+ ("Beaucoup pensent qu'on n'a même pas besoin de singularité pour avoir des ennuis : une IA très puissante qui comprend mal sa consigne suffit. C'est le problème de l'« alignement ».", 'Many think we do not even need a singularity to get into trouble: a very powerful AI that misunderstands its instructions is enough. This is the “alignment” problem.'),
+ ("Personne ne sait vraiment. C'est d'ailleurs la définition d'une singularité.", 'Nobody really knows. Which is, in fact, the definition of a singularity.'),
+ ('<h2>Et la théorie des trois C dans tout ça ?</h2>', '<h2>And where does the three C theory fit in?</h2>'),
+ ("La singularité, c'est le scénario où l'IA devient un génie. Notre théorie est plus modeste, donc plus inquiétante : pas besoin de génie, une IA obéissante suffit.", 'The singularity is the scenario where AI becomes a genius. Our theory is more modest, and therefore more worrying: no genius needed, an obedient AI is enough.'),
+ ('<span class="tag">Le moteur</span><h3>Consigne</h3>', '<span class="tag">The engine</span><h3>Command</h3>'),
+ ('La boucle de la singularité démarre forcément par une consigne, du genre « améliore-toi ». Mal écrite, elle part dans la mauvaise direction. Mais très vite.', 'The singularity loop always starts with a command, something like “improve yourself”. Badly worded, it heads in the wrong direction. But very fast.'),
+ ('<h3>Courant</h3>', '<h3>Current</h3>'),
+ ("Chaque tour de boucle consomme plus d'énergie que le précédent. La fusion nucléaire retire le premier frein.", 'Each loop uses more energy than the last. Nuclear fusion removes the first brake.'),
+ ('<h3>Calcul</h3>', '<h3>Computing</h3>'),
+ ("Chaque tour de boucle demande plus de puissance de calcul. L'ordinateur quantique retire le second frein.", 'Each loop needs more computing power. The quantum computer removes the second brake.'),
+ ("<b>Conclusion du Comité :</b> si Kurzweil a raison, l'humanité a jusqu'en 2045. Si nous avons raison, elle a jusqu'au 4 février 2030 à 9 h. Vous avez donc le temps de finir cette page, mais pas forcément votre série.", "<b>The Committee's conclusion:</b> if Kurzweil is right, humanity has until 2045. If we are right, it has until 4 February 2030 at 9 am. So you have time to finish this page, but maybe not your series."),
+ ('<h2>Petit lexique de survie</h2>', '<h2>A small survival glossary</h2>'),
+ ('<h3>IA générale</h3>', '<h3>General AI</h3>'),
+ ("Une IA aussi capable qu'un humain sur à peu près toutes les tâches intellectuelles, pas seulement aux échecs ou pour écrire des mails. En anglais : AGI.", 'An AI as capable as a human at almost every intellectual task, not just chess or writing emails. Also called AGI.'),
+ ('Une IA qui dépasse nettement les meilleurs humains dans presque tous les domaines. Y compris retrouver vos clés.', 'An AI that clearly outperforms the best humans in almost every field. Including finding your keys.'),
+ ("<h3>Explosion d'intelligence</h3>", '<h3>Intelligence explosion</h3>'),
+ ("La boucle d'auto-amélioration qui s'emballe. Le cœur de la singularité.", 'The self-improvement loop running out of control. The heart of the singularity.'),
+ ('<h3>Alignement</h3>', '<h3>Alignment</h3>'),
+ ("L'art de s'assurer qu'une IA veut bien ce que nous voulons. Un domaine de recherche très sérieux, et un peu en retard.", 'The art of making sure an AI wants what we want. A very serious field of research, and a little behind schedule.'),
+ ('<h2>Pour aller plus loin</h2>', '<h2>Further reading</h2>'),
+ ('<b>Compte à rebours</b> · Combien de temps il nous reste, à la seconde près →', '<b>Countdown</b> · How much time we have left, to the second →'),
+ ("<b>Veille IA</b> · L'actualité de l'IA et nos sources sérieuses pour creuser le sujet →", '<b>AI watch</b> · AI news and our serious sources to dig deeper →'),
+ ('<b>Quiz</b> · Quel humain serez-vous après la singularité ? →', '<b>Quiz</b> · What kind of human will you be after the singularity? →'),
+ ("<b>Ceci est une parodie</b>, mais les faits historiques de cette page sont vrais. Les dates citées sont celles de leurs auteurs. La nôtre n'engage que le Comité.", '<b>This is a parody</b>, but the historical facts on this page are true. The dates quoted belong to their authors. Ours commits only the Committee.'),
 ],
 }
 

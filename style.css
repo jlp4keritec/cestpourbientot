@@ -278,3 +278,11 @@ a{color:inherit}
 .qz-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .qz-res .ghost{border-color:var(--bg)}
 @media(prefers-reduced-motion:reduce){.qz-prog i{transition:none}}
+/* Page singularité */
+.sg-def{border:5px solid var(--line);background:var(--paper);padding:20px 24px;font-size:clamp(18px,2.2vw,23px);font-weight:600;max-width:900px;margin:8px 0 0;box-shadow:6px 6px 0 var(--red)}
+.sg-fig{margin:0;align-self:center}
+.sg-curve{width:100%;height:auto;color:var(--ink);display:block}
+.sg-curve text{font:700 15px Archivo,system-ui,sans-serif;fill:currentColor}
+.sg-tl td:first-child{font:400 24px/1.1 Anton,Impact,sans-serif;color:var(--red);padding-right:14px;width:1%}
+.sg-tl td:last-child{text-align:left;font-weight:400;white-space:normal;padding-left:0}
+.sg-tl tr:last-child td{font-weight:800}.sg-tl tr:last-child td:last-child{font-size:inherit}.sg-tl tr:last-child td:first-child{font-size:24px}

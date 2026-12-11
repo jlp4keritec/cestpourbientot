@@ -10,11 +10,11 @@
 <meta name="description" content="A selection of podcasts, media and reports to follow the questions raised by artificial intelligence.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=1796926366">
+<link rel="stylesheet" href="../style.css?v=1797026400">
 </head>
 <body>
 <div class="hazard" aria-hidden="true"></div>
-<nav class="mini-top"><a href="index.html">Coming Soon</a><span><a href="creer.html">Create my page</a> · <a href="propheties.html">Gallery</a> · <a href="quiz.html">Quiz</a> · <a href="veille.html" class="nav-hot">AI watch</a> · <a href="../veille.html" hreflang="fr" lang="fr">FR</a></span></nav>
+<nav class="mini-top"><a href="index.html">Coming Soon</a><span><a href="creer.html">Create my page</a> · <a href="propheties.html">Gallery</a> · <a href="quiz.html">Quiz</a> · <a href="singularite.html">Singularity</a> · <a href="veille.html" class="nav-hot">AI watch</a> · <a href="../veille.html" hreflang="fr" lang="fr">FR</a></span></nav>
 <main class="band"><div class="wrap">
   <h1>AI watch: laugh or worry</h1>
   <p class="lead">This site is a parody, but the questions it raises are real. Here is what to read to laugh at AI, or take it seriously. Most sources are in French or English.</p>
@@ -77,6 +77,6 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>{go(t.getAttribute('aria-con
  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];go(n.getAttribute('aria-controls'),true)}})});
 const h=location.hash.slice(1);go(['serieux','drole'].includes(h)?h:'fil-tab');}
 </script>
-<script src="../veille.js?v=1796926366"></script>
+<script src="../veille.js?v=1797026400"></script>
 </body>
 </html>
