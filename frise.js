@@ -3,7 +3,7 @@
 const EN=document.documentElement.lang==='en';
 const T=EN?{deep:'Deepfake',comp:'Rogue model',cyber:'Cyberattack',just:'Justice',alerte:'Warning'}:{deep:'Deepfake',comp:'Modèle rebelle',cyber:'Cyberattaque',just:'Justice',alerte:'Alerte'};
 const Y=EN?{2024:'Deepfakes take the stage',2025:'Models disobey, lie and attack',2026:'Agents take action'}:{2024:'Les deepfakes entrent en scène',2025:'Les modèles désobéissent, mentent, attaquent',2026:'Les agents passent à l\'acte'};
-// [date, type, fr, en, source, url, marquant, présumé]
+// [date, type, fr, en, source, url, marquant, présumé, date affichée, source 2, url 2]
 const E=[
 ['2024-01-22','deep','Un faux appel automatique, avec la voix clonée de Joe Biden, appelle les électeurs du New Hampshire à ne pas voter.','A fake robocall using Joe Biden\'s cloned voice tells New Hampshire voters not to vote.','NBC News','https://www.nbcnews.com/tech/misinformation/joe-biden-new-hampshire-robocall-fake-voice-deep-ai-primary-rcna135120'],
 ['2024-05-17','deep','Arup perd 25 M$ : en visio, le « directeur financier » et tous les participants étaient des deepfakes.','Arup loses $25M: on a video call, the “CFO” and every other participant were deepfakes.','Fortune','https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/',1],
@@ -33,7 +33,8 @@ const E=[
 ['2026-11-18','alerte','Le GAO obtient de ChatGPT, Claude, Gemini et Grok des plans d\'attaque viables malgré leurs garde-fous.','The US GAO gets viable attack plans from ChatGPT, Claude, Gemini and Grok despite their safeguards.','GAO','https://www.gao.gov/products/gao-27-108814'],
 ['2026-11-24','cyber','La Suisse confirme ses premières cyberattaques par agents IA : 4 réussies, 3 infrastructures critiques touchées.','Switzerland confirms its first AI-agent cyberattacks: 4 succeeded, 3 critical infrastructure operators hit.','NCSC','https://www.bacs.admin.ch/en/26-ki-agenten-1-en'],
 ['2026-12-05','alerte','OpenAI et Anthropic : leurs IA ont trouvé des failles dans la cryptographie qui protège Internet.','OpenAI and Anthropic: their AIs found weaknesses in the cryptography that protects the internet.','Anthropic','https://www.anthropic.com/news/joint-statement-cryptography',1],
-['2026-12-06','cyber','Des cyberattaques pilotées par IA paralysent les sites d\'allocations chômage d\'au moins 17 États américains.','AI-driven cyberattacks knock out unemployment benefit sites in at least 17 US states.','CBS News','https://cbsnews.com/news/outages-hit-multiple-state-unemployment-websites',1,1,EN?'4–10 Dec':'4-10 déc.']
+['2026-12-06','cyber','Des cyberattaques pilotées par IA paralysent les sites d\'allocations chômage d\'au moins 17 États américains.','AI-driven cyberattacks knock out unemployment benefit sites in at least 17 US states.','CBS News','https://cbsnews.com/news/outages-hit-multiple-state-unemployment-websites',1,1,EN?'4–10 Dec':'4-10 déc.'],
+['2026-12-16','alerte','Tests viraux non officiels : GPT-6.3 Astra (OpenAI) devine 4 codes de téléphone sur 5 en filmant seulement le pouce, écran caché. D\'autres vidéos lui prêtent la lecture sur les lèvres, la lecture d\'un texte écrit hors champ et la reconstitution de documents déchiquetés.','Unofficial viral tests: OpenAI\'s GPT-6.3 Astra guesses 4 phone PINs out of 5 just by filming the thumb, screen hidden. Other videos claim it can lip-read, read text written out of frame and piece together shredded documents.','Tom\'s Hardware','https://www.tomshardware.com/tech-industry/artificial-intelligence/openais-gpt-6-3-astra-model-can-guess-a-smartphone-password-by-watching-secret-video-input-successful-guess-achieved-in-four-out-of-five-tests-filmed-from-a-macbook-webcam',1,1,0,'Clash Report','https://clashreport.com/world/articles/viral-tests-claim-openai-s-gpt-6-3-astra-can-guess-phone-pins-from-video-oydr88nkjd']
 ];
 const M=EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const day=d=>EN?`${+d.slice(8)} ${M.at(+d.slice(5,7)-1)}`:`${+d.slice(8)===1?'1er':+d.slice(8)} ${M.at(+d.slice(5,7)-1)}`;
@@ -43,7 +44,7 @@ const draw=c=>{
   box.innerHTML=Object.keys(Y).map(y=>{
     const l=E.filter(e=>e[0].startsWith(y)&&(!c||e[1]===c));
     if(!l.length)return'';
-    return `<h2 class="fr-y">${y} <small>${esc(Y[y])}</small></h2><ol class="fr">`+l.map(e=>`<li class="${e[1]}${e[6]?' big':''}"><div class="fr-m"><time datetime="${e[0]}">${esc(e[8]||day(e[0]))}</time><span class="fr-t ${e[1]}">${T[e[1]]}</span>${e[7]?`<em>${EN?'alleged':'présumé'}</em>`:''}</div><p>${esc(EN?e[3]:e[2])}</p><a href="${esc(e[5])}" target="_blank" rel="noopener noreferrer">${esc(e[4])} ↗</a></li>`).join('')+'</ol>';
+    return `<h2 class="fr-y">${y} <small>${esc(Y[y])}</small></h2><ol class="fr">`+l.map(e=>`<li class="${e[1]}${e[6]?' big':''}"><div class="fr-m"><time datetime="${e[0]}">${esc(e[8]||day(e[0]))}</time><span class="fr-t ${e[1]}">${T[e[1]]}</span>${e[7]?`<em>${EN?'alleged':'présumé'}</em>`:''}</div><p>${esc(EN?e[3]:e[2])}</p><a href="${esc(e[5])}" target="_blank" rel="noopener noreferrer">${esc(e[4])} ↗</a>${e[10]?` · <a href="${esc(e[10])}" target="_blank" rel="noopener noreferrer">${esc(e[9])} ↗</a>`:''}</li>`).join('')+'</ol>';
   }).join('');
 };
 bar.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;for(const x of bar.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);draw(b.dataset.c)});
