@@ -3,13 +3,14 @@
 Usage : python3 scripts/build-en.py   (à relancer après toute modification d'une page FR)"""
 import re, os, sys
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
-PAGES = ['index.html', 'quiz.html', 'veille.html', 'propheties.html', 'creer.html', 'page.html', 'oeuvres.html', 'singularite.html']
+PAGES = ['index.html', 'quiz.html', 'veille.html', 'propheties.html', 'creer.html', 'page.html', 'oeuvres.html', 'singularite.html', 'frise.html']
 
 NAV = [
  ("C'est pour bientôt</a><span>", "Coming Soon</a><span>"),
  ('>Créer ma page</a>', '>Create my page</a>'),
  ('>Galerie</a>', '>Gallery</a>'),
  ('>Singularité</a>', '>Singularity</a>'),
+ ('>Incidents IA</a>', '>AI incidents</a>'),
  ('>Veille IA</a>', '>AI watch</a>'),
  ('>Films &amp; livres</a>', '>Films &amp; books</a>'),
 ]
@@ -347,8 +348,29 @@ T['singularite.html'] = [
  ('<b>Compte à rebours</b> · Combien de temps il nous reste, à la seconde près →', '<b>Countdown</b> · How much time we have left, to the second →'),
  ("<b>Veille IA</b> · L'actualité de l'IA et nos sources sérieuses pour creuser le sujet →", '<b>AI watch</b> · AI news and our serious sources to dig deeper →'),
  ('<b>Quiz</b> · Quel humain serez-vous après la singularité ? →', '<b>Quiz</b> · What kind of human will you be after the singularity? →'),
+ ("<b>Frise des incidents</b> · 29 événements réels qui montrent que les IA passent déjà à l'acte →", '<b>AI incident timeline</b> · 29 real events showing that AIs are already taking action →'),
  ("<b>Ceci est une parodie</b>, mais les faits historiques de cette page sont vrais. Les dates citées sont celles de leurs auteurs. La nôtre n'engage que le Comité.", '<b>This is a parody</b>, but the historical facts on this page are true. The dates quoted belong to their authors. Ours commits only the Committee.'),
 ]
+T['frise.html'] = [
+ ("<title>Frise des incidents IA · C'est pour bientôt</title>", '<title>AI incident timeline · Coming Soon</title>'),
+ ("29 événements préoccupants liés à l'IA, de 2024 à aujourd'hui : deepfakes, modèles qui désobéissent, cyberattaques autonomes, procès. Chaque fait est daté et sourcé.", '29 worrying AI events from 2024 to today: deepfakes, disobedient models, autonomous cyberattacks, lawsuits. Every fact is dated and sourced.'),
+ ('<meta property="og:title" content="Trois ans d\'incidents IA">', '<meta property="og:title" content="Three years of AI incidents">'),
+ ('29 événements sourcés, de la voix clonée de Biden aux agents qui piratent seuls des serveurs.', '29 sourced events, from Biden\'s cloned voice to agents hacking servers on their own.'),
+ ('<p class="tag">Dossier du Comité</p>', '<p class="tag">Committee file</p>'),
+ ("<h1>Trois ans d'incidents IA : en 2026, les machines passent à l'acte</h1>", '<h1>Three years of AI incidents: in 2026, the machines take action</h1>'),
+ ("Ce site est une parodie. Ces événements, eux, sont réels : de la voix clonée de Biden aux agents qui piratent seuls des serveurs, voici 29 faits datés et sourcés, de janvier 2024 à décembre 2026.", 'This site is a parody. These events are real: from Biden\'s cloned voice to agents hacking servers on their own, here are 29 dated and sourced facts, from January 2024 to December 2026.'),
+ ('<span>événements</span>', '<span>events</span>'),
+ ('<span>cyberattaques ou intrusions</span>', '<span>cyberattacks or intrusions</span>'),
+ ('<span>procès ou faillite</span>', '<span>lawsuits or bankruptcy</span>'),
+ ("<span>rien qu'en 2026</span>", '<span>in 2026 alone</span>'),
+ ('aria-label="Filtrer par type"', 'aria-label="Filter by type"'),
+ ('aria-pressed="true">Tout</button>', 'aria-pressed="true">All</button>'),
+ ('Modèles rebelles</button>', 'Rogue models</button>'),
+ ('Cyberattaques</button>', 'Cyberattacks</button>'),
+ ('Alertes</button>', 'Warnings</button>'),
+ ('« Présumé » signale un fait non confirmé. Les cartes soulignées de rouge sont les plus marquantes selon le Comité. Pour aller plus loin :', '“Alleged” marks an unconfirmed fact. Cards with a red shadow are the most striking, according to the Committee. To go further:'),
+]
+
 MISS=[]
 def build(name):
     s = open(name, encoding='utf-8').read()
@@ -362,7 +384,7 @@ def build(name):
         s = s.replace(a, b)
     s = s.replace('class="nav-hot">AI watch</a></span></nav>', 'class="nav-hot">AI watch</a> · <a href="../' + name + '" hreflang="fr" lang="fr">FR</a></span></nav>')
     # chemins des ressources partagées
-    s = re.sub(r'(href|src|srcset)="(style\.css|contest\.js|menace\.js|quiz\.js|veille\.js|oeuvres\.js|img/|modeles/|affiches/)', r'\1="../\2', s)
+    s = re.sub(r'(href|src|srcset)="(style\.css|contest\.js|menace\.js|quiz\.js|veille\.js|oeuvres\.js|frise\.js|img/|modeles/|affiches/)', r'\1="../\2', s)
     s = s.replace('location.replace("admin.html"', 'location.replace("../admin.html"')
     s = s.replace('</title>', '</title>\n<link rel="alternate" hreflang="fr" href="https://cestpourbientot.eu/' + name + '">', 1)
     os.makedirs('en', exist_ok=True)
