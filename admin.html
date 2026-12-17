@@ -9,7 +9,7 @@
 <title>Modération · C'est pour bientôt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1797510000">
+<link rel="stylesheet" href="style.css?v=1797530000">
 </head>
 <body data-page="admin">
 <div class="hazard" aria-hidden="true"></div>
@@ -25,18 +25,38 @@
  </form>
  <div id="board" hidden>
   <div class="bar2" style="margin-top:18px">
-   <div class="seg" role="group" aria-label="Filtrer">
+   <div class="seg" role="group" aria-label="Rubrique" id="vue">
+    <button type="button" data-v="mod" aria-pressed="true">Prophéties</button>
+    <button type="button" data-v="stats" aria-pressed="false">Visites</button>
+   </div>
+   <button type="button" class="ghost" id="out">Se déconnecter</button>
+  </div>
+  <section id="v-stats" hidden>
+   <div class="bar2" style="margin-top:14px">
+    <div class="seg" role="group" aria-label="Période" id="per">
+     <button type="button" data-n="7" aria-pressed="false">7 jours</button>
+     <button type="button" data-n="30" aria-pressed="true">30 jours</button>
+     <button type="button" data-n="90" aria-pressed="false">90 jours</button>
+    </div>
+   </div>
+   <p id="smsg" role="status" style="font-weight:700;min-height:1.5em"></p>
+   <div id="sbody"></div>
+   <p style="font-size:14px;color:var(--soft)">Pages vues, sans cookie ni donnée personnelle : on ne compte que le jour, la page, la langue, le site d'origine et mobile/ordinateur. Vos propres visites ne sont pas comptées tant que vous êtes connecté ici.</p>
+  </section>
+  <section id="v-mod">
+  <div class="bar2" style="margin-top:14px">
+   <div class="seg" role="group" aria-label="Filtrer" id="filt">
     <button type="button" data-f="attente" aria-pressed="true">En attente (<span id="cnt-a">0</span>)</button>
     <button type="button" data-f="publie" aria-pressed="false">Publiées (<span id="cnt-p">0</span>)</button>
     <button type="button" data-f="tout" aria-pressed="false">Tout</button>
    </div>
-   <button type="button" class="ghost" id="out">Se déconnecter</button>
   </div>
   <p id="msg" role="status" style="font-weight:700;min-height:1.5em"></p>
   <ul class="mlist" id="list"></ul>
+  </section>
  </div>
 </div></main>
-<script src="contest.js?v=1797510000"></script>
-<script src="admin.js?v=1797510000"></script>
+<script src="contest.js?v=1797530000"></script>
+<script src="admin.js?v=1797530000"></script>
 </body>
 </html>

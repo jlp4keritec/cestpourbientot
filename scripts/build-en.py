@@ -21,7 +21,10 @@ COMMON = [
 T = {
 'index.html': [
  ("<b>Singularité</b> · C'est quoi, ce mot que tout le monde emploie ? Notre dossier pour les humains →", '<b>Singularity</b> · What is this word everyone keeps using? Our guide for humans →'),
- ('<title>Fin du monde imminente</title>', '<title>End of the world imminent</title>'),
+ ("<title>Fin du monde imminente : compte à rebours de l'IA · C'est pour bientôt</title>", '<title>End of the world imminent: the AI countdown · Coming Soon</title>'),
+ ("Compte à rebours parodique vers la prise de pouvoir de l'IA, le lundi 4 février 2030 à 9 h. La théorie des trois C, la jauge de menace du jour et un concours de prophéties.", "A parody countdown to the AI takeover, on Monday 4 February 2030 at 9 am. The three Cs theory, today's threat gauge and a prophecy contest."),
+ ("L'IA prend le pouvoir le 4 février 2030", 'AI takes over on 4 February 2030'),
+ ('Le compte à rebours est lancé. Proposez votre propre date de fin du monde et votez pour la plus crédible.', 'The countdown has started. Submit your own end-of-the-world date and vote for the most credible one.'),
  ('Page parodique en français avec un grand compte à rebours', 'Parody page in English with a big countdown'),
  ('<span class="tag">Avis à la population humaine</span>', '<span class="tag">Notice to the human population</span>'),
  ("<h1>L'intelligence artificielle prend le pouvoir dans</h1>", '<h1>Artificial intelligence takes over in</h1>'),
@@ -111,6 +114,8 @@ T = {
 ],
 'veille.html': [
  ("<title>Veille IA · C'est pour bientôt</title>", '<title>AI watch · Coming Soon</title>'),
+ ('Veille IA : podcasts, médias et rapports sérieux', 'AI watch: serious podcasts, media and reports'),
+ ("Pour suivre l'IA sans paniquer (ou en paniquant mieux).", 'To follow AI without panicking (or panicking better).'),
  ("Une sélection de podcasts, médias et rapports sérieux pour suivre les questions que pose l'intelligence artificielle.", 'A selection of podcasts, media and reports to follow the questions raised by artificial intelligence.'),
  ("<h1>Veille IA : en rire ou s'en inquiéter</h1>", '<h1>AI watch: laugh or worry</h1>'),
  ("Ce site est une parodie, mais les questions qu'il pose sont bien réelles. Voici de quoi rire de l'IA, ou la prendre au sérieux.", 'This site is a parody, but the questions it raises are real. Here is what to read to laugh at AI, or take it seriously. Most sources are in French or English.'),
@@ -151,7 +156,10 @@ T = {
  ('Sélection de décembre 2026. Ces liens mènent vers des sites extérieurs, sans lien avec ce site.', 'Selection from December 2026. These links lead to external sites, unrelated to this one.'),
 ],
 'propheties.html': [
- ('<title>Galerie des prophéties</title>', '<title>Gallery of prophecies</title>'),
+ ("<title>Galerie des prophéties · C'est pour bientôt</title>", '<title>Gallery of prophecies · Coming Soon</title>'),
+ ('Les prophéties de fin du monde des visiteurs, validées par le Comité de vigilance humaine. Votez pour la plus crédible.', "Visitors' end-of-the-world prophecies, approved by the Human Vigilance Committee. Vote for the most credible."),
+ ('content="Galerie des prophéties de fin du monde"', 'content="Gallery of end-of-the-world prophecies"'),
+ ('Chacun a sa date. Votez pour la plus crédible.', 'Everyone has a date. Vote for the most credible.'),
  ('<h1>Galerie des prophéties</h1>', '<h1>Gallery of prophecies</h1>'),
  ('Chaque page a été validée par le Comité de vigilance humaine. Votez pour la plus crédible. <a href="creer.html">Créer la vôtre</a>.', 'Every page has been approved by the Human Vigilance Committee. Vote for the most credible. <a href="creer.html">Create yours</a>. Pages are written by participants, mostly in French.'),
  ('<h2 style="margin-top:8px">Les affiches officielles</h2>', '<h2 style="margin-top:8px">The official posters</h2>'),
@@ -168,7 +176,10 @@ T = {
  ('Aperçu : ces prophéties sont des exemples. Sur le site en ligne, ce seront les pages validées des participants.', 'Preview: these prophecies are examples.'),
 ],
 'creer.html': [
- ('<title>Créer ma prophétie</title>', '<title>Create my prophecy</title>'),
+ ("<title>Créer ma prophétie · C'est pour bientôt</title>", '<title>Create my prophecy · Coming Soon</title>'),
+ ('Créez votre page de prophétie : votre date de fin du monde, votre théorie, vos images. Publiée dans la galerie après validation.', 'Create your prophecy page: your end-of-the-world date, your theory, your pictures. Published in the gallery once approved.'),
+ ('content="Créer ma prophétie de fin du monde"', 'content="Create my end-of-the-world prophecy"'),
+ ('Votre date, votre théorie, vos images : la fin du monde selon vous.', 'Your date, your theory, your pictures: the end of the world according to you.'),
  ('Créez votre page de fin du monde</h1>', 'Create your end-of-the-world page</h1>'),
  ("Remplissez, ajoutez vos images, regardez l'aperçu. Votre page sera publiée après validation du Comité de vigilance humaine.", 'Fill it in, add your images, watch the preview. Your page will be published after approval by the Human Vigilance Committee.'),
  ('<label>Votre pseudo<', '<label>Your nickname<'),
@@ -189,6 +200,7 @@ T = {
 ],
 'page.html': [
  ("<title>Prophétie · C'est pour bientôt</title>", '<title>Prophecy · Coming Soon</title>'),
+ ("Une prophétie de fin du monde du concours C'est pour bientôt.", 'An end-of-the-world prophecy from the Coming Soon contest.'),
  ('class="band">Chargement…</main>', 'class="band">Loading…</main>'),
 ],
 }
@@ -372,6 +384,23 @@ T['frise.html'] = [
 ]
 
 MISS=[]
+SITE = 'https://cestpourbientot.eu/'
+def url(name, en):
+    return SITE + ('en/' if en else '') + ('' if name == 'index.html' else name)
+def seo(s, name, en):
+    """canonical, hreflang, Open Graph commun : bloc régénéré à chaque build"""
+    s = re.sub(r'\n<!-- seo -->.*?<!-- /seo -->', '', s, flags=re.S)
+    s = re.sub(r'\n<link rel="alternate" hreflang="(en|fr)"[^>]*>', '', s)
+    b = ['<!-- seo -->', '<link rel="canonical" href="%s">' % url(name, en),
+         '<link rel="alternate" hreflang="fr" href="%s">' % url(name, False),
+         '<link rel="alternate" hreflang="en" href="%s">' % url(name, True),
+         '<link rel="alternate" hreflang="x-default" href="%s">' % url(name, False),
+         '<meta property="og:type" content="website">',
+         '<meta property="og:site_name" content="%s">' % ('Coming Soon' if en else "C'est pour bientôt"),
+         '<meta property="og:locale" content="%s">' % ('en_GB' if en else 'fr_FR'),
+         '<meta property="og:url" content="%s">' % url(name, en),
+         '<meta name="twitter:card" content="summary_large_image">', '<!-- /seo -->']
+    return s.replace('</title>', '</title>\n' + '\n'.join(b), 1)
 def build(name):
     s = open(name, encoding='utf-8').read()
     s = re.sub(r' · <a href="en/[^"]+" hreflang="en" lang="en">EN</a>', '', s)
@@ -384,9 +413,9 @@ def build(name):
         s = s.replace(a, b)
     s = s.replace('class="nav-hot">AI watch</a></span></nav>', 'class="nav-hot">AI watch</a> · <a href="../' + name + '" hreflang="fr" lang="fr">FR</a></span></nav>')
     # chemins des ressources partagées
-    s = re.sub(r'(href|src|srcset)="(style\.css|contest\.js|menace\.js|quiz\.js|veille\.js|oeuvres\.js|frise\.js|img/|modeles/|affiches/)', r'\1="../\2', s)
+    s = re.sub(r'(href|src|srcset)="(style\.css|contest\.js|menace\.js|quiz\.js|veille\.js|oeuvres\.js|frise\.js|visites\.js|img/|modeles/|affiches/)', r'\1="../\2', s)
     s = s.replace('location.replace("admin.html"', 'location.replace("../admin.html"')
-    s = s.replace('</title>', '</title>\n<link rel="alternate" hreflang="fr" href="https://cestpourbientot.eu/' + name + '">', 1)
+    s = seo(s, name, True)
     os.makedirs('en', exist_ok=True)
     open('en/' + name, 'w', encoding='utf-8').write(s)
 
@@ -398,8 +427,18 @@ if MISS:
 # lien EN sur les pages françaises
 for p in PAGES:
     s = open(p, encoding='utf-8').read()
-    if 'hreflang="en"' not in s:
+    if 'href="en/' + p + '" hreflang="en"' not in s:
         s = s.replace('class="nav-hot">Veille IA</a></span></nav>', 'class="nav-hot">Veille IA</a> · <a href="en/' + p + '" hreflang="en" lang="en">EN</a></span></nav>')
-        s = s.replace('</title>', '</title>\n<link rel="alternate" hreflang="en" href="https://cestpourbientot.eu/en/' + p + '">', 1)
-        open(p, 'w', encoding='utf-8').write(s)
+    s = seo(s, p, False)
+    open(p, 'w', encoding='utf-8').write(s)
+# plan du site pour les moteurs de recherche (pages en noindex exclues)
+import datetime
+xl = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+for p in PAGES:
+    if 'noindex' in open(p, encoding='utf-8').read(): continue
+    for en in (False, True):
+        xl.append('<url><loc>%s</loc><lastmod>%s</lastmod>' % (url(p, en), datetime.date.fromtimestamp(os.path.getmtime(p)).isoformat())
+                  + ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (h, url(p, h == 'en')) for h in ('fr', 'en', 'x-default')) + '</url>')
+xl.append('</urlset>')
+open('sitemap.xml', 'w', encoding='utf-8').write('\n'.join(xl) + '\n')
 print('ok')
